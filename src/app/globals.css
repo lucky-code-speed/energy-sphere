@@ -1,9 +1,17 @@
 @import "tailwindcss";
 
-:root {
-  --es-navy: #0f172a;
-  --es-teal: #0d9488;
-  --es-orange: #f97316;
+/* ------------------------------------------------------------------
+   EnergySphere design tokens (v1.5)
+   Navy = trust/industry, Teal = technology, Flame = energy/accent
+------------------------------------------------------------------- */
+@theme {
+  --color-navy-950: #070d1a;
+  --color-navy-900: #0b1426;
+  --color-navy-800: #12203a;
+  --color-navy-700: #1c2e50;
+  --color-flame-400: #fb923c;
+  --color-flame-500: #f97316;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 html {
@@ -12,6 +20,68 @@ html {
 
 body {
   background: #ffffff;
-  color: var(--es-navy);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--color-navy-900);
+  font-family: var(--font-sans);
+}
+
+/* Scroll reveal (used by <Reveal />) */
+.es-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.es-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Animated value-chain flow lines */
+.es-flow {
+  stroke-dasharray: 6 8;
+  animation: es-flow 1.6s linear infinite;
+}
+@keyframes es-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Pulsing node */
+.es-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: es-pulse 2.4s ease-in-out infinite;
+}
+@keyframes es-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0; transform: scale(1.9); }
+}
+
+/* KPI ticker */
+.es-marquee {
+  display: flex;
+  width: max-content;
+  animation: es-marquee 40s linear infinite;
+}
+.es-marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes es-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Hide scrollbar on carousels but keep scrolling */
+.es-no-scrollbar {
+  scrollbar-width: none;
+}
+.es-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .es-reveal { opacity: 1; transform: none; transition: none; }
+  .es-flow, .es-pulse, .es-marquee { animation: none; }
 }
