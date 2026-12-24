@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { industries, getIndustry } from "@/data/industries";
 import { getSolution } from "@/data/solutions";
+import { getTopic, topicsBySegment } from "@/data/academy";
+import type { AcademyTopic } from "@/types/academy";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 
@@ -13,6 +15,10 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
   const { segment } = await params;
   const industry = getIndustry(segment);
   if (!industry) notFound();
+
+  const academyModules = topicsBySegment[industry.id]
+    .map((slug) => getTopic(slug))
+    .filter((t): t is AcademyTopic => t !== undefined);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -51,6 +57,29 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
           );
         })}
       </div>
+
+      {academyModules.length > 0 && (
+        <section aria-labelledby="go-deeper" className="mt-12 rounded-3xl bg-navy-900 p-8 text-white">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-flame-400">Value Chain Academy</p>
+          <h2 id="go-deeper" className="mt-2 text-2xl font-bold">
+            Go deeper into {industry.title.toLowerCase()}
+          </h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {academyModules.map((t) => (
+              <li key={t.slug}>
+                <Link
+                  href={"/academy/" + t.slug}
+                  className="block h-full rounded-2xl bg-white/5 p-5 transition hover:bg-white/10"
+                >
+                  <span className="text-xs text-slate-400">Module {t.order}</span>
+                  <span className="mt-1 block font-semibold">{t.title}</span>
+                  <span className="mt-3 block text-sm font-semibold text-teal-300">Open module &rarr;</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

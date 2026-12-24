@@ -44,7 +44,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -67,7 +67,7 @@ export function Header() {
 
         <Link
           href="/assets"
-          className="hidden rounded-full bg-flame-500 px-4 py-2 text-sm font-semibold text-navy-950 transition hover:bg-flame-400 lg:inline-block"
+          className="hidden rounded-full bg-flame-500 px-4 py-2 text-sm font-semibold text-navy-950 transition hover:bg-flame-400 xl:inline-block"
         >
           Launch Asset Explorer
         </Link>

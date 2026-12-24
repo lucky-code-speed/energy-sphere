@@ -1,6 +1,6 @@
 /**
  * Central image registry.
- * All images in /public/images/home are AI-generated with Microsoft Copilot
+ * All images in /public/images are AI-generated with Microsoft Copilot
  * for this proof of concept. They do not show real company facilities.
  */
 export interface MediaImage {
@@ -9,6 +9,7 @@ export interface MediaImage {
 }
 
 export const images = {
+  /* ---- Home (v1.5 stage 1) ---- */
   hero: {
     src: "/images/home/hero-offshore-platform.webp",
     alt: "Offshore oil and gas production platform at dusk with a glowing flare stack",
@@ -44,6 +45,28 @@ export const images = {
   distillationColumn: {
     src: "/images/home/equipment-distillation-column.webp",
     alt: "Tall refinery distillation columns and heat exchangers against a blue sky",
+  },
+
+  /* ---- Academy (v1.5 stage 2) ---- */
+  seismicVessel: {
+    src: "/images/academy/seismic-vessel.webp",
+    alt: "Seismic survey vessel at sea towing long streamer cables behind it",
+  },
+  lngCarrier: {
+    src: "/images/academy/lng-carrier.webp",
+    alt: "LNG carrier with spherical cargo tanks berthed at an export terminal with loading arms",
+  },
+  controlRoom: {
+    src: "/images/academy/refinery-control-room.webp",
+    alt: "Refinery control room with operators at consoles facing large process display screens",
+  },
+  fuelTerminal: {
+    src: "/images/academy/fuel-terminal-loading.webp",
+    alt: "Road tanker trucks at a fuel terminal loading rack under a covered canopy at dusk",
+  },
+  retailStation: {
+    src: "/images/academy/retail-fuel-station.webp",
+    alt: "Retail fuel station at dusk with fuel dispensers, a convenience store and EV chargers",
   },
 } satisfies Record<string, MediaImage>;
 

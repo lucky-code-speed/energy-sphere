@@ -1,5 +1,6 @@
 export const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/academy", label: "Academy" },
   { href: "/industry", label: "Industry" },
   { href: "/solutions", label: "Solutions" },
   { href: "/assets", label: "Assets" },
